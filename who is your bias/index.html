@@ -1,0 +1,2794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>who is your bias — anonymous fandom chat</title>
+
+  <!-- Google Fonts hỗ trợ hoàn hảo tiếng Việt & tiêu đề hiện đại -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Bảng màu đơn sắc Trắng - Đen - Xám */
+      --pink-50: #FAFAFA;
+      --pink-100: #F4F4F5;
+      --pink-200: #E4E4E7;
+      --pink-300: #D4D4D8;
+      --pink-accent: #111111;
+      --pink-deep: #111111;
+
+      --yellow-50: #FFFFFF;
+      --yellow-100: #F4F4F5;
+      --yellow-200: #E4E4E7;
+      --yellow-300: #D4D4D8;
+
+      /* Màu chữ & viền đen - xám */
+      --ink-primary: #111111;
+      --ink-secondary: #3F3F46;
+      --ink-muted: #71717A;
+
+      /* Kính mờ trắng - đen */
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(17, 17, 17, 0.14);
+      --glass-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      background-color: #FFFFFF;
+      background-image: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+.aura-orb {
+      display: none;
+    }
+    /* Lớp phủ hạt nhiễu (film grain) siêu nhẹ tạo chất tạp chí Y2K */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    /* Các đốm sáng Aura chuyển động chậm */
+    .aura-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(65px);
+      z-index: 0;
+      pointer-events: none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .aura-pink {
+      width: 340px;
+      height: 340px;
+      background: rgba(255, 209, 220, 0.75);
+      top: -60px;
+      left: -40px;
+    }
+
+    .live-visitors-badge {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 25;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(17, 17, 17, 0.42);
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .aura-yellow {
+      width: 360px;
+      height: 360px;
+      background: rgba(253, 230, 138, 0.7);
+      bottom: -80px;
+      right: -50px;
+      animation-delay: -5s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.07); }
+    }
+
+    /* Container chính của Start Screen */
+    .start-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .start-wrapper.is-leaving {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.97);
+      pointer-events: none;
+    }
+
+    /* Các họa tiết SVG trang trí lơ lửng xung quanh khung */
+    .deco-svg {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+      color: var(--ink-primary);
+    }
+
+    .deco-star-tl {
+      top: -22px;
+      left: -14px;
+      width: 44px;
+      height: 44px;
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .deco-headphone-tr {
+      top: -24px;
+      right: -12px;
+      width: 48px;
+      height: 48px;
+      transform: rotate(12deg);
+      animation: floatReverse 6.5s ease-in-out infinite;
+    }
+
+    .deco-sparkle-bl {
+      bottom: -18px;
+      left: 16px;
+      width: 34px;
+      height: 34px;
+      animation: twinkle 4s ease-in-out infinite;
+    }
+
+    .deco-heart-br {
+      bottom: -20px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      animation: floatSlow 6s ease-in-out infinite 1s;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0) rotate(12deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.15) rotate(12deg); opacity: 1; }
+    }
+
+    /* Thẻ Kính Mờ Trung Tâm (Magazine / Y2K Glass Card) */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 44px 34px 40px;
+      box-shadow: var(--glass-shadow);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Viền kép nét mảnh đơn sắc */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 24px;
+      border: 1px dashed rgba(17, 17, 17, 0.16);
+      pointer-events: none;
+    }
+
+    /* Nhãn nhỏ phía trên (Issue Tag) */
+    .editorial-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F4F4F5;
+      border: 1px solid rgba(17, 17, 17, 0.16);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+      color: var(--ink-primary);
+      margin-bottom: 22px;
+    }
+
+    /* Tiêu đề chính "who is your bias" */
+    .title-block {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .main-title {
+      font-family: 'Syne', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(2.15rem, 6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      position: relative;
+      z-index: 1;
+      text-shadow: none;
+    }
+
+    /* Đường gạch chân đơn sắc dưới chữ bias */
+    .title-highlight {
+      position: relative;
+      display: inline-block;
+      color: #111111;
+    }
+
+    .title-highlight::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      bottom: 3px;
+      height: 10px;
+      background: #E4E4E7;
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    /* Đoạn văn mô tả giữ nguyên từng chữ theo yêu cầu */
+    .intro-copy {
+      font-size: 15px;
+      line-height: 1.72;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      max-width: 390px;
+      margin: 0 auto 30px;
+      letter-spacing: -0.005em;
+    }
+
+    /* Khung bao nút CTA tạo điểm nhấn Y2K sticker */
+    .cta-frame {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 245, 186, 0.7));
+      border: 1px solid rgba(61, 44, 46, 0.12);
+      box-shadow: 0 10px 25px -5px rgba(157, 23, 77, 0.16);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    /* Nút hành động chính: "bắt đầu trò chuyện" đơn sắc trắng - đen */
+    .cta-button {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+      background: #111111;
+      color: #FFFFFF;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #52525B;
+      transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #111111, 0 12px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .cta-button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #111111;
+    }
+
+    .cta-button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink-primary);
+    }
+
+    .cta-button:disabled {
+      cursor: wait;
+      opacity: 0.92;
+    }
+
+    .cta-icon {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .cta-button:hover:not(:disabled) .cta-icon {
+      transform: translateX(3px) rotate(-6deg);
+    }
+
+    /* Spinner SVG khi đang chuyển bước */
+    .spinner-svg {
+      width: 18px;
+      height: 18px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Dòng chú thích nhỏ tinh tế dưới cùng */
+    .micro-meta {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--pink-deep);
+      opacity: 0.5;
+    }
+
+    /* Khung demo màn hình kế tiếp (sẽ thay bằng Bước 2 ở phần sau) */
+    .next-screen-placeholder {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--glass-shadow);
+      animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .next-screen-placeholder.is-visible {
+   display: block;
+ }
+
+   /* =========================================================
+    MÀN HÌNH CHỌN FANDOM (STEP 2: FANDOM SELECTION)
+    ========================================================= */
+    .fandom-screen {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 860px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition:
+        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fandom-screen.is-visible {
+      display: block;
+    }
+
+    .fandom-screen.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .fandom-screen.is-leaving {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .fandom-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 28px 28px 32px;
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+    }
+
+    .fandom-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 24px;
+      border: 1px dashed rgba(157, 23, 77, 0.15);
+      pointer-events: none;
+    }
+
+    /* Thanh trên cùng: nút quay lại + tiêu đề thu nhỏ */
+    .fandom-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .back-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(61, 44, 46, 0.16);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink-secondary);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-mini-btn:hover {
+      background: var(--yellow-100);
+      color: var(--ink-primary);
+      transform: translateX(-2px);
+    }
+
+    .topbar-spacer {
+      width: 78px;
+      flex-shrink: 0;
+    }
+
+    .fandom-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* Tiêu đề nhỏ gọn ở header */
+    .mini-brand-title {
+      font-family: 'Syne', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--pink-deep);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Câu hỏi dẫn dắt chính */
+    .fandom-question {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(1.2rem, 3.2vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+    }
+
+    /* Thanh 3 mục phân loại: boy group | girl group | khác */
+    .fandom-tabs {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .fandom-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(61, 44, 46, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-secondary);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .fandom-tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(157, 23, 77, 0.35);
+      background: linear-gradient(135deg, rgba(255, 251, 235, 0.95), rgba(255, 240, 245, 0.95));
+      color: var(--ink-primary);
+    }
+
+    .fandom-tab-btn.is-active {
+      border-color: var(--ink-primary);
+      background: linear-gradient(120deg, #FFD1DC 0%, #FFF5BA 55%, #FBCFE8 100%);
+      color: var(--pink-deep);
+      box-shadow: 0 3px 0 var(--ink-primary);
+    }
+
+    .tab-count-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(61, 44, 46, 0.14);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Khu vực danh sách nhóm (cuộn gọn khi nhiều nhóm, chuyển tab mượt) */
+    .fandom-panel-wrap {
+      position: relative;
+      z-index: 2;
+      max-height: min(440px, 58vh);
+      overflow-y: auto;
+      padding: 4px 4px 8px;
+      margin-bottom: 18px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .fandom-panel-wrap.is-switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .fandom-panel-wrap::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .fandom-panel-wrap::-webkit-scrollbar-thumb {
+      background: rgba(157, 23, 77, 0.22);
+      border-radius: 999px;
+    }
+
+    /* Lưới 19 nhóm responsive */
+    .fandom-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fandom-grid.is-hidden {
+      display: none;
+    }
+
+    /* Khung gợi ý nhẹ cho tab girl group & khác khi chưa có dữ liệu */
+    .fandom-empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 36px 20px;
+      border-radius: 24px;
+      border: 1.5px dashed rgba(157, 23, 77, 0.24);
+      background: rgba(255, 255, 255, 0.58);
+      text-align: center;
+    }
+
+    .fandom-empty-state.is-visible {
+      display: flex;
+    }
+
+    .empty-state-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .empty-state-desc {
+      max-width: 380px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .fandom-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 8px 12px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(61, 44, 46, 0.11);
+      background: rgba(255, 255, 255, 0.62);
+      cursor: pointer;
+      user-select: none;
+      transition:
+        transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .fandom-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(157, 23, 77, 0.35);
+      background: linear-gradient(180deg, rgba(255, 251, 235, 0.92), rgba(255, 240, 245, 0.92));
+      box-shadow: 0 12px 24px -8px rgba(157, 23, 77, 0.16), 0 0 0 3px rgba(255, 245, 186, 0.55);
+    }
+
+    .fandom-item:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    /* Trạng thái khi được chọn: chỉ viền khung đen, giữ nền sáng & chữ rõ */
+    .fandom-item.is-selected {
+      border: 2px solid #111111 !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: #111111 !important;
+      box-shadow: 0 4px 0 #111111, 0 10px 20px -8px rgba(0, 0, 0, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .fandom-item.is-selected .fandom-name {
+      color: #111111 !important;
+      background: transparent !important;
+      position: relative;
+      z-index: 2;
+    }
+    .fandom-item.is-selected {
+      border-color: #111111 !important;
+      border-width: 2px;
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #111111 !important;
+      box-shadow: 0 4px 0 #111111, 0 10px 20px -8px rgba(0, 0, 0, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .fandom-item.is-selected .fandom-name {
+      color: #111111 !important;
+      background: transparent !important;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Badge dấu tick SVG ở góc avatar khi đang chọn */
+    .selected-tick-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--ink-primary);
+      color: var(--yellow-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      box-shadow: 0 3px 8px rgba(61, 44, 46, 0.25);
+    }
+
+    .fandom-item.is-selected .selected-tick-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Khung ảnh tròn */
+    .avatar-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--pink-200), var(--yellow-200));
+      border: 1.5px solid rgba(61, 44, 46, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .fandom-item:hover .avatar-ring {
+      transform: scale(1.04);
+    }
+
+    .fandom-item.is-selected .avatar-ring {
+      border-color: var(--ink-primary);
+      background: linear-gradient(135deg, #FFD1DC, #FFF5BA);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      background: var(--pink-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: none;
+    }
+
+    .fandom-tab-btn.is-active,
+    .confirm-fandom-btn,
+    .msg-row.is-self .msg-bubble {
+      background: #111111 !important;
+      color: #FFFFFF !important;
+      border-color: #111111 !important;
+    }
+
+    .fandom-tab-btn.is-active .tab-count-badge {
+      color: #111111 !important;
+      background: #FFFFFF !important;
+    }
+
+    .fandom-item.is-selected .fandom-name {
+      color: #111111 !important;
+      background: transparent !important;
+    }
+
+    .avatar-img.is-broken {
+      display: none;
+    }
+
+    /* Fallback SVG khi ảnh chưa có hoặc lỗi tải */
+    .avatar-fallback-svg {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .avatar-img.is-broken + .avatar-fallback-svg {
+      display: block;
+    }
+
+    .fandom-name {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+      text-align: center;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .fandom-item.is-selected .fandom-name {
+      color: var(--pink-deep);
+    }
+
+    /* Thanh trạng thái lựa chọn + nút Tiếp tục */
+    .fandom-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .selection-status {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-align: center;
+    }
+
+    .selection-status strong {
+      color: var(--pink-deep);
+      font-weight: 700;
+    }
+
+    .confirm-fandom-btn {
+      width: 100%;
+      max-width: 340px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink-primary);
+      background: linear-gradient(120deg, #FFD1DC 0%, #FFF5BA 55%, #FBCFE8 100%);
+      background-size: 200% 200%;
+      color: var(--ink-primary);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink-primary);
+      transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease,
+        opacity 0.2s ease,
+        background-position 0.45s ease;
+    }
+
+    .confirm-fandom-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink-primary), 0 12px 22px rgba(244, 114, 182, 0.25);
+      background-position: 100% 50%;
+    }
+
+    .confirm-fandom-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink-primary);
+    }
+
+    .confirm-fandom-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 rgba(61, 44, 46, 0.35);
+    }
+
+    .asset-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        align-items: flex-start;
+        padding: 12px 10px 72px;
+      }
+
+      .fandom-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .avatar-ring {
+        width: 58px;
+        height: 58px;
+      }
+
+      .fandom-panel-wrap {
+        max-height: calc(100vh - 295px);
+        margin-bottom: 12px;
+      }
+
+      .fandom-footer {
+        gap: 8px;
+      }
+
+      .confirm-fandom-btn {
+        padding: 12px 18px;
+        font-size: 13.5px;
+      }
+
+      .topbar-spacer {
+        display: none;
+      }
+
+      .fandom-topbar {
+        margin-bottom: 8px;
+      }
+    }
+    @media (max-width: 420px) {
+      .fandom-card {
+        padding: 18px 10px 20px;
+        border-radius: 24px;
+      }
+
+      .fandom-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .fandom-item {
+        padding: 10px 4px 9px;
+        border-radius: 16px;
+        gap: 6px;
+      }
+
+      .avatar-ring {
+        width: 54px;
+        height: 54px;
+      }
+
+      .fandom-name {
+        font-size: 10.5px;
+      }
+
+      .fandom-tab-btn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    /* =========================================================
+       MÀN HÌNH CHAT ẨN DANH CÙNG FANDOM (STEP 3: ANONYMOUS CHAT)
+       ========================================================= */
+    .chat-screen {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      height: min(760px, 88vh);
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chat-screen.is-visible {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-screen.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .chat-screen.is-leaving {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .chat-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 32px;
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+    }
+
+    .chat-shell::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 24px;
+      border: 1px dashed rgba(17, 17, 17, 0.14);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Thanh Header phía trên */
+    .chat-header {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(255, 251, 235, 0.72);
+      border-bottom: 1px solid rgba(61, 44, 46, 0.1);
+    }
+
+    .header-left-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(61, 44, 46, 0.16);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--yellow-100);
+      border-color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .hamburger-btn[aria-expanded="true"] {
+      background: var(--pink-100);
+      border-color: var(--ink-primary);
+    }
+
+    .active-fandom-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 209, 220, 0.75), rgba(255, 245, 186, 0.85));
+      border: 1px solid rgba(157, 23, 77, 0.2);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      letter-spacing: 0.02em;
+    }
+
+    /* Dropdown 2 lựa chọn: Thoát / Đổi fandom */
+    .header-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 176px;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(255, 252, 248, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--ink-primary);
+      box-shadow: 0 5px 0 var(--ink-primary), 0 16px 30px rgba(61, 44, 46, 0.16);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 20;
+    }
+
+    .header-dropdown.is-open {
+      display: flex;
+      animation: fadeInUp 0.2s ease forwards;
+    }
+
+    .dropdown-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .dropdown-option-btn:hover {
+      background: linear-gradient(90deg, var(--pink-100), var(--yellow-100));
+      color: var(--pink-deep);
+    }
+
+    .header-brand-right,
+    .chat-header-title {
+      font-family: 'Syne', 'Be Vietnam Pro', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #111111;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.1;
+    }
+
+    /* Khung chat ở giữa */
+    .chat-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+
+    /* Trạng thái chữ mờ ở giữa khung chat (chờ tìm / người lạ skip) */
+    .chat-center-notice {
+      margin: auto;
+      max-width: 420px;
+      padding: 22px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0.68;
+      pointer-events: none;
+    }
+
+    .chat-center-notice.is-hidden {
+      display: none;
+    }
+
+    .notice-muted-text {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    /* Danh sách tin nhắn khi đã ghép đôi */
+    .message-feed {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .message-feed.is-visible {
+      display: flex;
+    }
+
+    .system-match-pill {
+      align-self: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 245, 186, 0.75);
+      border: 1px solid rgba(61, 44, 46, 0.12);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 78%;
+      gap: 3px;
+    }
+
+    .msg-row.is-self {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.is-stranger {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 11px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-break: break-word;
+      box-shadow: 0 3px 10px rgba(61, 44, 46, 0.06);
+    }
+
+    .msg-row.is-self .msg-bubble {
+      background: linear-gradient(135deg, var(--pink-100), var(--yellow-100));
+      border: 1.5px solid var(--ink-primary);
+      border-bottom-right-radius: 6px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .msg-row.is-stranger .msg-bubble {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(61, 44, 46, 0.16);
+      border-bottom-left-radius: 6px;
+      color: var(--ink-primary);
+    }
+
+    .msg-meta {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      padding: 0 4px;
+    }
+    .typing-indicator-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+
+    .typing-indicator-row.is-visible {
+      display: inline-flex;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .typing-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ink-secondary);
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    /* Thanh nhập liệu phía dưới */
+    .chat-input-bar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 14px 18px 18px;
+      background: rgba(255, 240, 245, 0.65);
+      border-top: 1px solid rgba(61, 44, 46, 0.1);
+    }
+
+    .skip-chat-btn {
+      flex-shrink: 0;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--ink-primary);
+      background: var(--yellow-100);
+      color: var(--ink-primary);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink-primary);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .skip-chat-btn:hover {
+      background: var(--pink-100);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--ink-primary);
+    }
+
+    .skip-chat-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-primary);
+    }
+
+    .chat-composer-input {
+      flex: 1;
+      min-height: 44px;
+      max-height: 110px;
+      padding: 11px 15px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(61, 44, 46, 0.2);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink-primary);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chat-composer-input:focus {
+      border-color: var(--ink-primary);
+      box-shadow: 0 0 0 3px rgba(255, 209, 220, 0.55);
+    }
+
+    .chat-composer-input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .send-msg-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1.5px solid var(--ink-primary);
+      background: linear-gradient(135deg, var(--pink-100), var(--yellow-200));
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink-primary);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .send-msg-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--ink-primary);
+    }
+
+    .send-msg-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-primary);
+    }
+
+    .send-msg-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: 0 1px 0 rgba(61, 44, 46, 0.3);
+    }
+
+    @media (max-width: 520px) {
+      .chat-screen {
+        height: 92vh;
+        border-radius: 26px;
+      }
+
+      .chat-header {
+        padding: 13px 14px;
+      }
+
+      .skip-chat-btn {
+        padding: 0 11px;
+        font-size: 12px;
+      }
+
+      .msg-row {
+        max-width: 86%;
+      }
+    }
+
+    /* Responsive tối ưu cho màn hình nhỏ */
+    @media (max-width: 480px) {
+      .glass-card {
+        padding: 36px 22px 34px;
+        border-radius: 28px;
+      }
+
+      .intro-copy {
+        font-size: 14.2px;
+        line-height: 1.68;
+      }
+
+      .deco-star-tl { left: -6px; width: 36px; height: 36px; }
+      .deco-headphone-tr { right: -6px; width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nền nhiễu hạt & đốm sáng Aura -->
+  <div class="noise-overlay"></div>
+  <div id="live-visitors-badge" class="live-visitors-badge" aria-live="polite">
+    lượt truy cập: <span id="live-visitors-count">1</span>
+  </div>
+  <div class="aura-orb aura-pink"></div>
+  <div class="aura-orb aura-yellow"></div>
+
+  <!-- MÀN HÌNH BẮT ĐẦU (START SCREEN) -->
+  <main id="start-screen" class="start-wrapper" aria-label="Màn hình bắt đầu">
+
+    <!-- Thẻ kính mờ trung tâm -->
+    <section class="glass-card">
+
+      <!-- Nhãn tạp chí fandom phía trên -->
+      <div class="editorial-pill">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.5C8.5 5.5 10.5 7.5 14.5 8C10.5 8.5 8.5 10.5 8 14.5C7.5 10.5 5.5 8.5 1.5 8C5.5 7.5 7.5 5.5 8 1.5Z" fill="#9D174D"/>
+        </svg>
+        <span>fandom anonymous lounge</span>
+      </div>
+
+      <!-- Tiêu đề chính -->
+      <div class="title-block">
+        <h1 class="main-title">
+          who is your <span class="title-highlight">bias</span>
+        </h1>
+      </div>
+
+      <!-- Đoạn văn giới thiệu (giữ nguyên chính xác từng chữ) -->
+      <p class="intro-copy">
+        cậu sẽ được ghép đôi với một người lạ ngẫu nhiên để trò chuyện ẩn danh, chỉ bằng văn bản. Không cần tên, không cần đăng ký, chỉ cần chúng ta chung fandom thôi, cậu yêu ơii
+      </p>
+
+      <!-- Khung nút CTA nổi bật -->
+      <div class="cta-frame">
+        <button id="btn-start-chat" class="cta-button" type="button">
+          <span id="btn-label">bắt đầu trò chuyện</span>
+          <!-- Icon bong bóng chat + tia sáng SVG thuần -->
+          <svg id="btn-icon" class="cta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4.5 11.5C4.5 7.63401 7.85786 4.5 12 4.5C16.1421 4.5 19.5 7.63401 19.5 11.5C19.5 15.366 16.1421 18.5 12 18.5C10.74 18.5 9.552 18.21 8.51 17.698L4.8 18.8L5.92 15.46C5.025 14.355 4.5 12.982 4.5 11.5Z" fill="#FFFBEB" stroke="#3D2C2E" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M12 8.7L12.55 10.45L14.3 11L12.55 11.55L12 13.3L11.45 11.55L9.7 11L11.45 10.45L12 8.7Z" fill="#9D174D"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thông tin phụ tối giản -->
+      <div class="micro-meta">
+        <span>chỉ nhắn tin văn bản</span>
+        <span class="meta-dot"></span>
+        <span>tự động làm mới mỗi phiên</span>
+      </div>
+
+    </section>
+  </main>
+<!-- MÀN HÌNH CHỌN FANDOM (STEP 2) -->
+  <section id="fandom-screen" class="fandom-screen" aria-label="Màn hình chọn fandom" hidden>
+    <div class="fandom-card">
+
+      <!-- Hàng trên: nút quay lại + tiêu đề thu nhỏ -->
+      <div class="fandom-topbar">
+        <button id="btn-back-to-start" class="back-mini-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>quay lại</span>
+        </button>
+
+        <div class="mini-brand-title">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5C8.5 5.5 10.5 7.5 14.5 8C10.5 8.5 8.5 10.5 8 14.5C7.5 10.5 5.5 8.5 1.5 8C5.5 7.5 7.5 5.5 8 1.5Z" fill="#9D174D"/>
+          </svg>
+          <span>who is your bias</span>
+        </div>
+
+        <div class="topbar-spacer" aria-hidden="true"></div>
+      </div>
+
+      <!-- Câu hỏi dẫn dắt -->
+      <header class="fandom-header">
+        <h2 class="fandom-question">BẠN THÍCH CHỦ ĐỀ GÌ?</h2>
+      </header>
+
+      <!-- Thanh 3 mục phân loại theo đúng thứ tự: boy group | girl group | khác -->
+      <nav class="fandom-tabs" role="tablist" aria-label="Phân loại fandom">
+        <button
+          type="button"
+          class="fandom-tab-btn is-active"
+          data-category="boy group"
+          role="tab"
+          aria-selected="true"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="#9D174D"/>
+          </svg>
+          <span>boy group</span>
+          <span id="count-boy-group" class="tab-count-badge">19</span>
+        </button>
+
+        <button
+          type="button"
+          class="fandom-tab-btn"
+          data-category="girl group"
+          role="tab"
+          aria-selected="false"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13.5C8 13.5 2.5 9.8 2.5 5.8C2.5 4.1 3.8 2.8 5.4 2.8C6.5 2.8 7.4 3.4 8 4.3C8.6 3.4 9.5 2.8 10.6 2.8C12.2 2.8 13.5 4.1 13.5 5.8C13.5 9.8 8 13.5 8 13.5Z" stroke="#9D174D" stroke-width="1.4" fill="#FFD1DC"/>
+          </svg>
+          <span>girl group</span>
+          <span id="count-girl-group" class="tab-count-badge">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="fandom-tab-btn"
+          data-category="khác"
+          role="tab"
+          aria-selected="false"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="#9D174D" stroke-width="1.4" fill="#FFF5BA"/>
+            <path d="M8 5.3V8.2L10 9.5" stroke="#3D2C2E" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>khác</span>
+          <span id="count-other-group" class="tab-count-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- Khu vực danh sách nhóm theo từng tab -->
+      <div id="fandom-panel-wrap" class="fandom-panel-wrap">
+        <div id="fandom-grid" class="fandom-grid" role="group" aria-multiselectable="true" aria-label="Danh sách fandom"></div>
+
+        <div id="fandom-empty-state" class="fandom-empty-state" aria-live="polite">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="28" height="28" rx="14" fill="#FFF5BA" stroke="#3D2C2E" stroke-width="1.5"/>
+            <path d="M18 10L19.8 16.2L26 18L19.8 19.8L18 26L16.2 19.8L10 18L16.2 16.2L18 10Z" fill="#FFD1DC" stroke="#9D174D" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+          <p id="empty-state-title" class="empty-state-title">mục này đang chuẩn bị cập nhật thêm nhóm</p>
+          <p id="empty-state-desc" class="empty-state-desc">
+            cậu có thể bổ sung danh sách nhóm vào mục tương ứng sau nhé, hiện tại hãy chọn các nhóm ở tab <strong>boy group</strong> nha!
+          </p>
+        </div>
+      </div>
+
+      <!-- Xác nhận & tiếp tục -->
+      <div class="fandom-footer">
+        <p id="selection-status" class="selection-status" aria-live="polite">
+          chưa chọn nhóm nào — hãy bấm vào một khung tròn phía trên nhé
+        </p>
+
+        <button id="btn-confirm-fandom" class="confirm-fandom-btn" type="button" disabled>
+          <span>Tiếp tục tìm người cùng fandom</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#3D2C2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+  <!-- MÀN HÌNH CHAT ẨN DANH CÙNG FANDOM (STEP 3) -->
+  <section id="chat-screen" class="chat-screen" aria-label="Màn hình chat ẩn danh cùng fandom" hidden>
+    <div class="chat-shell">
+
+      <!-- Thanh Header phía trên -->
+      <header class="chat-header">
+        <div class="header-left-group">
+          <button
+            id="btn-hamburger-menu"
+            class="hamburger-btn"
+            type="button"
+            aria-label="Mở menu tùy chọn"
+            aria-expanded="false"
+            aria-controls="header-dropdown"
+          >
+            <!-- Icon 3 gạch menu SVG thuần -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <span class="chat-header-title">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5C8.5 5.5 10.5 7.5 14.5 8C10.5 8.5 8.5 10.5 8 14.5C7.5 10.5 5.5 8.5 1.5 8C5.5 7.5 7.5 5.5 8 1.5Z" fill="#111111"/>
+            </svg>
+            <span>who is your bias</span>
+          </span>
+
+          <!-- Menu dropdown đúng 2 lựa chọn: Thoát & Đổi fandom -->
+          <div id="header-dropdown" class="header-dropdown" role="menu">
+            <button id="menu-option-exit" class="dropdown-option-btn" type="button" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9M16 17L21 12M21 12L16 7M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Thoát</span>
+            </button>
+            <button id="menu-option-change-fandom" class="dropdown-option-btn" type="button" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12C4 7.58172 7.58172 4 12 4C14.7731 4 17.2181 5.41129 18.6458 7.55M20 12C20 16.4183 16.4183 20 12 20C9.22687 20 6.78191 18.5887 5.35418 16.45M19 4V8H15M5 20V16H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Đổi fandom</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Khung chat ở giữa -->
+      <main id="chat-body" class="chat-body" aria-live="polite">
+        <!-- Trạng thái chữ mờ ở giữa khi đang chờ hoặc khi người lạ bỏ qua -->
+        <div id="chat-center-notice" class="chat-center-notice">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L13.9 8.1L20 10L13.9 11.9L12 18L10.1 11.9L4 10L10.1 8.1L12 2Z" fill="#F4F4F5" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <p id="chat-notice-text" class="notice-muted-text">
+            chờ chút nhe đang tìm cho má nè, chung otp thì được chứ đừng chung bía mẹ mừng cho con
+          </p>
+        </div>
+
+        <!-- Vùng hiển thị tin nhắn khi có người lạ cùng fandom vào phòng -->
+        <div id="message-feed" class="message-feed"></div>
+      </main>
+
+      <!-- Thanh nhập liệu phía dưới -->
+      <form id="chat-input-bar" class="chat-input-bar" autocomplete="off">
+        <button id="btn-skip-stranger" class="skip-chat-btn" type="button" title="Bỏ qua và tìm người lạ khác cùng fandom">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 18L13 12L5 6V18ZM14 6V18H17V6H14Z" fill="currentColor"/>
+          </svg>
+          <span>bỏ qua</span>
+        </button>
+
+        <textarea
+          id="chat-message-input"
+          class="chat-composer-input"
+          rows="1"
+          placeholder="nhắn gì đó cho người cùng fandom đi..."
+          disabled
+        ></textarea>
+
+        <button id="btn-send-message" class="send-msg-btn" type="submit" aria-label="Gửi tin nhắn" disabled>
+          <!-- Icon máy bay giấy SVG thuần -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M21.5 2.5L10.5 13.5M21.5 2.5L14.5 21.5L10.5 13.5M21.5 2.5L2.5 9.5L10.5 13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+
+    </div>
+  </section>
+  <!-- VÙNG CHỜ CHO MÀN HÌNH TIẾP THEO (CALLBACK DEMO) -->
+   <!-- MÀN HÌNH CHỌN FANDOM (STEP 2) -->
+  <section id="next-screen-demo" class="next-screen-placeholder" aria-live="polite">
+    <p style="font-weight: 700; font-size: 18px; color: var(--pink-deep); margin-bottom: 8px;">
+      Đã kích hoạt onStartChat()
+    </p>
+    <p style="font-size: 14px; color: var(--ink-secondary); margin-bottom: 20px;">
+      Đây là điểm nối để chuyển sang màn hình chọn fandom &amp; ghép đôi người lạ ở bước tiếp theo.
+    </p>
+    <button
+      type="button"
+      onclick="resetStartScreen()"
+      style="padding: 10px 20px; border-radius: 999px; border: 1.5px solid #3D2C2E; background: #FFF5BA; color: #3D2C2E; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer;"
+    >
+      Quay lại màn hình bắt đầu
+    </button>
+  </section>
+
+  <script>
+    const startScreenEl = document.getElementById('start-screen');
+    const startBtnEl = document.getElementById('btn-start-chat');
+    const btnLabelEl = document.getElementById('btn-label');
+    const btnIconEl = document.getElementById('btn-icon');
+    const nextScreenDemoEl = document.getElementById('next-screen-demo');
+
+    // Lưu icon gốc của nút để khôi phục nếu người dùng quay lại
+    const defaultBtnIconHTML = btnIconEl.outerHTML;
+
+    // SVG loading spinner thuần
+    const loadingSpinnerHTML = `
+      <svg class="spinner-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="#3D2C2E" stroke-opacity="0.22" stroke-width="2.2"/>
+        <path d="M21 12C21 7.02944 16.9706 3 12 3" stroke="#9D174D" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    /**
+     * Hàm callback chính để nối sang màn hình chọn Fandom / Ghép đôi ở bước tiếp theo.
+     * Cậu có thể thay nội dung bên trong hàm này bằng logic chuyển trang/hiển thị bước 2.
+     */
+    function onStartChat() {
+      startScreenEl.style.display = 'none';
+      openFandomScreen();
+    }
+
+    // Hàm hỗ trợ quay lại màn hình bắt đầu khi test
+    function resetStartScreen() {
+      nextScreenDemoEl.classList.remove('is-visible');
+      startScreenEl.style.display = 'block';
+      // Trigger reflow để chạy lại transition mượt mà
+      void startScreenEl.offsetWidth;
+      startScreenEl.classList.remove('is-leaving');
+
+      startBtnEl.disabled = false;
+      btnLabelEl.textContent = 'bắt đầu trò chuyện';
+      const currentSpinner = startBtnEl.querySelector('.spinner-svg');
+      if (currentSpinner) {
+        currentSpinner.outerHTML = defaultBtnIconHTML;
+      }
+    }
+
+    // Xử lý sự kiện khi bấm nút "bắt đầu trò chuyện"
+    startBtnEl.addEventListener('click', () => {
+      if (startBtnEl.disabled) return;
+
+      // 1. Chuyển trạng thái nút sang đang kết nối
+      startBtnEl.disabled = true;
+      btnLabelEl.textContent = 'đang chuẩn bị...';
+      const currentIcon = document.getElementById('btn-icon');
+      if (currentIcon) {
+        currentIcon.outerHTML = loadingSpinnerHTML;
+      }
+
+      // 2. Mờ dần màn hình bắt đầu và gọi callback onStartChat()
+      setTimeout(() => {
+        startScreenEl.classList.add('is-leaving');
+      }, 280);
+      setTimeout(() => {
+     onStartChat();
+   }, 780);
+ });
+      /* =========================================================
+       LOGIC MÀN HÌNH CHỌN FANDOM (3 TABS + 19 BOY GROUP) & STORAGE
+       ========================================================= */
+    const STORAGE_KEY_FANDOM = 'selectedFandom';
+    const STORAGE_KEY_SESSION = 'matchmakingSession';
+
+    // Danh sách nhóm phân loại theo 3 tab (dễ dàng bổ sung thêm vào 'girl group' và 'khác' sau này)
+    const FANDOM_CATALOG = {
+      'boy group': [
+        { key: 'BTS', label: 'BTS', shortCode: 'BTS', image: 'bts.jpg', accent: '#FFD1DC' },
+        { key: 'STRAYKIDS', label: 'STRAYKIDS', shortCode: 'SKZ', image: 'skz.jpg', accent: '#FFF5BA' },
+        { key: 'ENHYPEN', label: 'ENHYPEN', shortCode: 'EN-', image: 'enhype.jpg', accent: '#FBCFE8' },
+        { key: 'NCT DREAM', label: 'NCT DREAM', shortCode: 'NCT', image: 'nctdream.jpg', accent: '#FDE68A' },
+        { key: 'CORTIS', label: 'CORTIS', shortCode: 'CTS', image: 'cortis.jpg', accent: '#FFD1DC' },
+        { key: 'PLAVE', label: 'PLAVE', shortCode: 'PLV', image: 'plave.jpg', accent: '#FFF5BA' },
+        { key: 'TXT', label: 'TXT', shortCode: 'TXT', image: 'txt.jpg', accent: '#FBCFE8' },
+        { key: 'TWS', label: 'TWS', shortCode: 'TWS', image: 'tws.jpg', accent: '#FDE68A' },
+        { key: 'ZB1', label: 'ZB1', shortCode: 'ZB1', image: 'zb1.jpg', accent: '#FFD1DC' },
+        { key: 'THEBOYZ', label: 'THEBOYZ', shortCode: 'TBZ', image: 'theboyz.jpg', accent: '#FFF5BA' },
+        { key: 'TREASURE', label: 'TREASURE', shortCode: 'TRS', image: 'treasure.jpg', accent: '#FBCFE8' },
+        { key: 'SEVENTEEN', label: 'SEVENTEEN', shortCode: 'SVT', image: '17.jpg', accent: '#FDE68A' },
+        { key: 'LNGSHOT', label: 'LNGSHOT', shortCode: 'LNG', image: 'lngshot.jpg', accent: '#FFD1DC' },
+        { key: 'ATEEZ', label: 'ATEEZ', shortCode: 'ATZ', image: 'ateez.jpg', accent: '#FFF5BA' },
+        { key: 'NCT 127', label: 'NCT 127', shortCode: '127', image: 'nct127.jpg', accent: '#FBCFE8' },
+        { key: 'NCT WISH', label: 'NCT WISH', shortCode: 'WISH', image: 'nctwish.jpg', accent: '#FDE68A' },
+        { key: 'EXO', label: 'EXO', shortCode: 'EXO', image: 'exo.jpg', accent: '#FFD1DC' },
+        { key: 'RIIZE', label: 'RIIZE', shortCode: 'RIIZE', image: 'riize.jpg', accent: '#FFF5BA' },
+        { key: 'BOYNEXTDOOR', label: 'BOYNEXTDOOR', shortCode: 'BND', image: 'bnd.jpg', accent: '#FBCFE8' }
+      ],
+      'girl group': [
+        { key: 'BLACKPINK', label: 'BLACKPINK', shortCode: 'BP', image: 'bp.jpg', accent: '#FFD1DC' },
+        { key: 'TWICE', label: 'TWICE', shortCode: 'TWICE', image: 'twice.jpg', accent: '#FFF5BA' },
+        { key: 'AESPA', label: 'AESPA', shortCode: 'AE', image: 'aespa.jpg', accent: '#FBCFE8' },
+        { key: 'IVE', label: 'IVE', shortCode: 'IVE', image: 'ive.jpg', accent: '#FDE68A' },
+        { key: 'NEWJEANS', label: 'NEWJEANS', shortCode: 'NJ', image: 'newjeans.jpg', accent: '#FFD1DC' },
+        { key: 'LESSERAFIM', label: 'LESSERAFIM', shortCode: 'LSF', image: 'le.jpg', accent: '#FFF5BA' },
+        { key: 'ILLIT', label: 'ILLIT', shortCode: 'ILLIT', image: 'illit.jpg', accent: '#FBCFE8' },
+        { key: 'HEARTS2HEARTS', label: 'HEARTS2HEARTS', shortCode: 'H2H', image: 'h2h.jpg', accent: '#FDE68A' },
+        { key: 'NMIXX', label: 'NMIXX', shortCode: 'NMIXX', image: 'nmix.jpg', accent: '#FFD1DC' }
+      ],
+      'khác': [
+        { key: 'BL DRAMA', label: 'BL DRAMA', shortCode: 'BL', image: 'bl.jpg', accent: '#FFD1DC' },
+        { key: 'GL DRAMA', label: 'GL DRAMA', shortCode: 'GL', image: 'gl.jpg', accent: '#FFF5BA' },
+        { key: 'MANHWA', label: 'MANHWA', shortCode: 'MHWA', image: 'mhwa.jpg', accent: '#FBCFE8' },
+        { key: 'K-DRAMA', label: 'K-DRAMA', shortCode: 'KDRM', image: 'kdrm.jpg', accent: '#FDE68A' },
+        { key: 'KHÁC (không có đối tượng)', label: 'KHÁC (không có đối tượng)', shortCode: 'KHÁC', image: 'khac.jpg', accent: '#FFD1DC' }
+      ]
+    };
+
+    // Gộp tất cả nhóm ở mọi tab để tra cứu nhanh khi khôi phục hoặc ghép cặp
+    function getAllFandomItems() {
+      return Object.entries(FANDOM_CATALOG).flatMap(([category, list]) =>
+        list.map((item) => ({ ...item, category }))
+      );
+  
+    }
+
+    const fandomScreenEl = document.getElementById('fandom-screen');
+    const fandomPanelWrapEl = document.getElementById('fandom-panel-wrap');
+    const fandomGridEl = document.getElementById('fandom-grid');
+    const fandomEmptyStateEl = document.getElementById('fandom-empty-state');
+    const emptyStateTitleEl = document.getElementById('empty-state-title');
+    const emptyStateDescEl = document.getElementById('empty-state-desc');
+    const selectionStatusEl = document.getElementById('selection-status');
+    const confirmFandomBtnEl = document.getElementById('btn-confirm-fandom');
+    const backToStartBtnEl = document.getElementById('btn-back-to-start');
+    const tabButtons = document.querySelectorAll('.fandom-tab-btn');
+
+    let activeCategory = 'boy group';
+    let selectedFandoms = [];
+
+    // Cập nhật số lượng trên 3 tab
+    function updateTabBadges() {
+      const boyCountEl = document.getElementById('count-boy-group');
+      const girlCountEl = document.getElementById('count-girl-group');
+      const otherCountEl = document.getElementById('count-other-group');
+      if (boyCountEl) boyCountEl.textContent = FANDOM_CATALOG['boy group'].length;
+      if (girlCountEl) girlCountEl.textContent = FANDOM_CATALOG['girl group'].length;
+      if (otherCountEl) otherCountEl.textContent = FANDOM_CATALOG['khác'].length;
+    }
+
+    // Tạo SVG dự phòng đẹp mắt cho từng nhóm khi ảnh cục bộ chưa có
+    function createFallbackAvatarSVG(item) {
+      return `
+        <svg class="avatar-fallback-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="80" height="80" fill="${item.accent}"/>
+          <path d="M40 12L43.5 23.5L55 27L43.5 30.5L40 42L36.5 30.5L25 27L36.5 23.5L40 12Z" fill="#FFFBEB" stroke="#3D2C2E" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="62" cy="18" r="3" fill="#9D174D" fill-opacity="0.35"/>
+          <text x="40" y="59" text-anchor="middle" fill="#3D2C2E" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800">${item.shortCode}</text>
+        </svg>
+      `;
+    }
+
+    // Icon dấu tick SVG tự vẽ khi item được chọn
+    const tickBadgeSVG = `
+      <span class="selected-tick-badge" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+          <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    `;
+
+    // Render danh sách nhóm theo tab đang mở
+    function renderFandomGrid(category = activeCategory) {
+      activeCategory = category;
+      updateTabBadges();
+
+      tabButtons.forEach((btn) => {
+        const isCurrent = btn.dataset.category === category;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', String(isCurrent));
+      });
+
+      const list = FANDOM_CATALOG[category] || [];
+      fandomGridEl.innerHTML = '';
+
+      if (list.length === 0) {
+        fandomGridEl.classList.add('is-hidden');
+        fandomEmptyStateEl.classList.add('is-visible');
+        emptyStateTitleEl.textContent = `mục "${category}" đang chuẩn bị cập nhật thêm nhóm`;
+        emptyStateDescEl.innerHTML =
+          `cậu có thể bổ sung thêm nhóm vào mảng <code>FANDOM_CATALOG['${category}']</code> sau nhé, hiện tại hãy chọn nhóm ở tab <strong>boy group</strong> nha!`;
+        return;
+      }
+
+      fandomGridEl.classList.remove('is-hidden');
+      fandomEmptyStateEl.classList.remove('is-visible');
+
+      const currentSavedList = getSelectedFandoms();
+
+      list.forEach((item) => {
+        const isSelected = currentSavedList.some((saved) => saved.key === item.key);
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.className = `fandom-item${isSelected ? ' is-selected' : ''}`;
+        cardBtn.dataset.fandomKey = item.key;
+        cardBtn.dataset.fandomCategory = category;
+        cardBtn.setAttribute('aria-pressed', String(isSelected));
+
+        cardBtn.innerHTML = `
+          ${tickBadgeSVG}
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <img
+                class="avatar-img"
+                src="${item.image}"
+                alt="Ảnh đại diện ${item.label}"
+                loading="lazy"
+              />
+              ${createFallbackAvatarSVG(item)}
+            </div>
+          </div>
+          <span class="fandom-name">${item.label}</span>
+        `;
+
+        const imgEl = cardBtn.querySelector('.avatar-img');
+        imgEl.addEventListener('error', () => {
+          imgEl.classList.add('is-broken');
+        });
+
+        cardBtn.addEventListener('click', () => {
+          selectFandom(item.key, category);
+        });
+
+        fandomGridEl.appendChild(cardBtn);
+      });
+    }
+
+    // Chuyển tab mượt mà giữa boy group | girl group | khác
+    function switchFandomCategory(nextCategory) {
+      if (nextCategory === activeCategory) return;
+      fandomPanelWrapEl.classList.add('is-switching');
+      setTimeout(() => {
+        renderFandomGrid(nextCategory);
+        fandomPanelWrapEl.scrollTop = 0;
+        fandomPanelWrapEl.classList.remove('is-switching');
+      }, 160);
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchFandomCategory(btn.dataset.category);
+      });
+    });
+
+    // Lấy danh sách các fandom đang được chọn
+    function getSelectedFandoms() {
+      if (Array.isArray(selectedFandoms) && selectedFandoms.length > 0) {
+        return selectedFandoms;
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_FANDOM);
+        if (!saved) return [];
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          selectedFandoms = parsed;
+          return selectedFandoms;
+        }
+        if (parsed && parsed.key) {
+          selectedFandoms = [parsed];
+          return selectedFandoms;
+        }
+        return [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    // Cập nhật dòng trạng thái và trạng thái nút Tiếp tục theo danh sách đã chọn
+    function refreshSelectionUI() {
+      const list = getSelectedFandoms();
+      const allCards = fandomGridEl.querySelectorAll('.fandom-item');
+      allCards.forEach((el) => {
+        const isMatch = list.some((item) => item.key === el.dataset.fandomKey);
+        el.classList.toggle('is-selected', isMatch);
+        el.setAttribute('aria-pressed', String(isMatch));
+      });
+
+      if (list.length === 0) {
+        selectionStatusEl.innerHTML =
+          'chưa chọn nhóm nào — hãy bấm vào một hoặc nhiều khung phía trên nhé';
+        confirmFandomBtnEl.disabled = true;
+        return;
+      }
+
+      const labelsText = list.map((item) => item.label).join(', ');
+      const onlyRandomOther = list.length === 1 && list[0].key === 'KHÁC (không có đối tượng)';
+      const matchHint = onlyRandomOther
+        ? 'ghép ngẫu nhiên'
+        : 'chỉ ghép với người cùng chủ đề / fandom đã chọn';
+
+      selectionStatusEl.innerHTML =
+        `đã chọn (<strong>${list.length}</strong>): <strong>${labelsText}</strong> — ${matchHint}`;
+      confirmFandomBtnEl.disabled = false;
+    }
+
+    // Lưu danh sách nhiều lựa chọn & phiên ghép cặp vào localStorage
+    function persistFandomSelection(fandomList) {
+      try {
+        localStorage.setItem(STORAGE_KEY_FANDOM, JSON.stringify(fandomList));
+
+        const existingSessionRaw = localStorage.getItem(STORAGE_KEY_SESSION);
+        let sessionObj = {};
+        if (existingSessionRaw) {
+          sessionObj = JSON.parse(existingSessionRaw);
+        }
+
+        const updatedSession = {
+          sessionId: sessionObj.sessionId || `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          targetFandoms: fandomList.map((f) => f.key),
+          targetFandom: fandomList[0] ? fandomList[0].key : null,
+          targetCategories: [...new Set(fandomList.map((f) => f.category))],
+          matchedOnlySameFandom: true,
+          updatedAt: new Date().toISOString()
+        };
+
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(updatedSession));
+      } catch (err) {
+        console.warn('Không thể lưu vào localStorage:', err);
+      }
+    }
+
+    // Bật / tắt chọn 1 nhóm (giữ nguyên các nhóm đã chọn ở tab khác hoặc cùng tab)
+    function selectFandom(fandomKey, categoryHint = activeCategory) {
+      const allItems = getAllFandomItems();
+      const chosen = allItems.find((f) => f.key === fandomKey);
+      if (!chosen) return;
+
+      const resolvedCategory = chosen.category || categoryHint || 'boy group';
+      const currentList = [...getSelectedFandoms()];
+      const existingIndex = currentList.findIndex((item) => item.key === chosen.key);
+
+      if (existingIndex >= 0) {
+        currentList.splice(existingIndex, 1);
+      } else {
+        currentList.push({
+          key: chosen.key,
+          label: chosen.label,
+          image: chosen.image,
+          category: resolvedCategory,
+          selectedAt: Date.now()
+        });
+      }
+
+      selectedFandoms = currentList;
+      refreshSelectionUI();
+      persistFandomSelection(selectedFandoms);
+    }
+
+    /**
+     * Hàm chuẩn hóa thông tin kênh ghép cặp theo danh sách fandom đã chọn.
+     */
+    function findMatchByFandom(fandomInput) {
+      const keys = Array.isArray(fandomInput)
+        ? fandomInput.map((k) => String(k || '').trim()).filter(Boolean)
+        : [String(fandomInput || '').trim()].filter(Boolean);
+
+      const allItems = getAllFandomItems();
+      const matchedItems = keys.map((key) => {
+        const found = allItems.find((item) => item.key === key);
+        return {
+          key,
+          category: found ? found.category : 'boy group'
+        };
+      });
+
+      const categories = [...new Set(matchedItems.map((m) => m.category))];
+      const channels = matchedItems.map(
+        (m) => `bias-room-${encodeURIComponent(m.key.toLowerCase().replace(/\s+/g, '-'))}`
+      );
+
+      return {
+        fandoms: matchedItems.map((m) => m.key),
+        fandom: matchedItems[0] ? matchedItems[0].key : '',
+        categories,
+        category: categories[0] || 'boy group',
+        strictFilter: true,
+        roomChannels: channels,
+        roomChannel: channels[0] || ''
+      };
+    }
+
+    // Mở màn hình chọn fandom (khôi phục nhiều lựa chọn nếu đã lưu)
+    function openFandomScreen() {
+      nextScreenDemoEl.classList.remove('is-visible');
+      fandomScreenEl.hidden = false;
+      fandomScreenEl.classList.remove('is-leaving');
+      fandomScreenEl.classList.add('is-visible');
+
+      const restoredList = getSelectedFandoms();
+      const targetTab = (restoredList[0] && restoredList[0].category) || 'boy group';
+      renderFandomGrid(targetTab);
+      refreshSelectionUI();
+
+      requestAnimationFrame(() => {
+        fandomScreenEl.classList.add('is-active');
+      });
+    }
+
+    // Quay lại màn hình Start Screen
+    backToStartBtnEl.addEventListener('click', () => {
+      fandomScreenEl.classList.remove('is-active');
+      fandomScreenEl.classList.add('is-leaving');
+
+      setTimeout(() => {
+        fandomScreenEl.classList.remove('is-visible', 'is-leaving');
+        fandomScreenEl.hidden = true;
+        resetStartScreen();
+      }, 320);
+    });
+    // Bấm nút "Tiếp tục tìm người cùng fandom" -> chuyển sang Trang 3 (Chat ẩn danh)
+    confirmFandomBtnEl.addEventListener('click', () => {
+      const selectedList = getSelectedFandoms();
+      if (!selectedList.length) return;
+
+      const keys = selectedList.map((item) => item.key);
+      const matchResult = findMatchByFandom(keys);
+
+      fandomScreenEl.classList.remove('is-active');
+      fandomScreenEl.classList.add('is-leaving');
+
+      setTimeout(() => {
+        fandomScreenEl.classList.remove('is-visible', 'is-leaving');
+        fandomScreenEl.hidden = true;
+        openChatScreen(keys, matchResult);
+      }, 320);
+    });
+
+    function reopenFandomFromDemo() {
+      openFandomScreen();
+    }
+
+    /* =========================================================
+       LOGIC TRANG 3: MÀN HÌNH CHAT ẨN DANH CÙNG FANDOM
+       ========================================================= */
+    const WAITING_NOTICE_TEXT =
+      'chờ chút nhe đang tìm cho má nè, chung otp thì được chứ đừng chung bía mẹ mừng cho con';
+    const SKIPPED_NOTICE_TEXT = ' rồi luôn, kiếm nhỏ khác dùm tui!!!!';
+    window.__biasSetChatState = (state, info) => setChatState(state, info);
+    window.__biasAppendMessage = (sender, text) => appendMessageBubble(sender, text);
+    window.__biasOnPeerSkipped = () => handleStrangerSkipped();
+    let typingHideTimer = null;
+    let lastTypingSent = false;
+    let stopTypingTimeout = null;
+
+    function setStrangerTyping(isTyping) {
+      let indicatorEl = document.getElementById('stranger-typing-indicator');
+      if (!indicatorEl && messageFeedEl) {
+        indicatorEl = document.createElement('div');
+        indicatorEl.id = 'stranger-typing-indicator';
+        indicatorEl.className = 'typing-indicator-row';
+        indicatorEl.innerHTML = `
+          <span>người lạ đang nhập</span>
+          <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        `;
+        messageFeedEl.appendChild(indicatorEl);
+      }
+      if (!indicatorEl) return;
+
+      if (isTyping && chatPhase === 'matched') {
+        indicatorEl.classList.add('is-visible');
+        if (messageFeedEl && indicatorEl.parentElement === messageFeedEl) {
+          messageFeedEl.appendChild(indicatorEl);
+        }
+        scrollMessagesToBottom();
+        clearTimeout(typingHideTimer);
+        typingHideTimer = setTimeout(() => {
+          indicatorEl.classList.remove('is-visible');
+        }, 2500);
+      } else {
+        clearTimeout(typingHideTimer);
+        indicatorEl.classList.remove('is-visible');
+      }
+    }
+
+    function notifyTypingState(isTyping) {
+      const roomId = window.__biasCurrentRoomId || currentRealRoomId;
+      if (!roomId || chatPhase !== 'matched') {
+        isTyping = false;
+      }
+      if (lastTypingSent === isTyping) return;
+      lastTypingSent = isTyping;
+
+      if (
+        window.REAL_CHAT_ADAPTER &&
+        window.REAL_CHAT_ADAPTER.enabled &&
+        typeof window.REAL_CHAT_ADAPTER.setTyping === 'function'
+      ) {
+        window.REAL_CHAT_ADAPTER.setTyping(roomId, isTyping);
+      }
+    }
+
+    window.__biasSetStrangerTyping = (isTyping) => setStrangerTyping(isTyping);
+    window.__biasSetOnlineCount = (count) => {
+      const countEl = document.getElementById('live-visitors-count');
+      if (!countEl) return;
+      const safeCount = Math.max(1, Number(count) || 1);
+      countEl.textContent = String(safeCount);
+    };
+
+    const chatScreenEl = document.getElementById('chat-screen');
+    const chatFandomLabelEl = document.getElementById('chat-fandom-label');
+    const hamburgerBtnEl = document.getElementById('btn-hamburger-menu');
+    const headerDropdownEl = document.getElementById('header-dropdown');
+    const menuExitBtnEl = document.getElementById('menu-option-exit');
+    const menuChangeFandomBtnEl = document.getElementById('menu-option-change-fandom');
+    const chatBodyEl = document.getElementById('chat-body');
+    const chatCenterNoticeEl = document.getElementById('chat-center-notice');
+    const chatNoticeTextEl = document.getElementById('chat-notice-text');
+    const messageFeedEl = document.getElementById('message-feed');
+    const chatInputBarEl = document.getElementById('chat-input-bar');
+    const skipChatBtnEl = document.getElementById('btn-skip-stranger');
+    const chatMessageInputEl = document.getElementById('chat-message-input');
+    const sendMsgBtnEl = document.getElementById('btn-send-message');
+
+    let activeChatFandom = null;
+    let chatPhase = 'idle'; // 'searching' | 'matched' | 'stranger_skipped'
+    let matchTimers = [];
+
+    function clearMatchTimers() {
+      matchTimers.forEach((id) => clearTimeout(id));
+      matchTimers = [];
+    }
+
+    function setDropdownOpen(open) {
+      headerDropdownEl.classList.toggle('is-open', open);
+      hamburgerBtnEl.setAttribute('aria-expanded', String(open));
+    }
+
+    function scrollMessagesToBottom() {
+      requestAnimationFrame(() => {
+        chatBodyEl.scrollTop = chatBodyEl.scrollHeight;
+      });
+    }
+
+    function appendMessageBubble(sender, text) {
+  const cleanText = String(text || '').trim();
+  if (!cleanText) return;
+
+  const row = document.createElement('div');
+  row.className = `msg-row ${sender === 'self' ? 'is-self' : 'is-stranger'}`;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = cleanText;
+
+  const meta = document.createElement('span');
+  meta.className = 'msg-meta';
+  meta.textContent = sender === 'self' ? 'bạn' : 'người lạ';
+
+  row.appendChild(bubble);
+  row.appendChild(meta);
+  messageFeedEl.appendChild(row);
+  scrollMessagesToBottom();
+}
+
+    function setChatState(newState, matchInfo = null) {
+      chatPhase = newState;
+
+      if (newState === 'searching') {
+        chatCenterNoticeEl.classList.remove('is-hidden');
+        chatNoticeTextEl.textContent = WAITING_NOTICE_TEXT;
+        messageFeedEl.classList.remove('is-visible');
+        messageFeedEl.innerHTML = '';
+        chatMessageInputEl.disabled = true;
+        sendMsgBtnEl.disabled = true;
+        return;
+      }
+
+      if (newState === 'stranger_skipped') {
+        chatCenterNoticeEl.classList.remove('is-hidden');
+        chatNoticeTextEl.textContent = SKIPPED_NOTICE_TEXT;
+        messageFeedEl.classList.remove('is-visible');
+        messageFeedEl.innerHTML = '';
+        chatMessageInputEl.disabled = true;
+        sendMsgBtnEl.disabled = true;
+        return;
+      }
+      if (newState === 'ended_by_peer') {
+    chatCenterNoticeEl.classList.add('is-hidden');
+    messageFeedEl.classList.add('is-visible');
+    if (!messageFeedEl.querySelector('.system-ended-pill')) {
+      const endedPill = document.createElement('div');
+      endedPill.className = 'system-match-pill system-ended-pill';
+      endedPill.textContent = 'đằng ấy đã rời cuộc trò chuyện — bấm "tìm người mới" để ghép tiếp';
+      messageFeedEl.appendChild(endedPill);
+    }
+    chatMessageInputEl.disabled = true;
+    sendMsgBtnEl.disabled = true;
+    if (skipChatBtnEl) {
+      const labelSpan = skipChatBtnEl.querySelector('span');
+      if (labelSpan) labelSpan.textContent = 'tìm người mới';
+    }
+    scrollMessagesToBottom();
+    return;
+  }
+
+      if (newState === 'matched') {
+    chatCenterNoticeEl.classList.add('is-hidden');
+    messageFeedEl.classList.add('is-visible');
+    messageFeedEl.innerHTML = `
+      <div class="system-match-pill">
+        đã ghép đôi với người lạ cùng fandom <strong>${activeChatFandom}</strong>
+      </div>
+    `;
+    if (skipChatBtnEl) {
+      const labelSpan = skipChatBtnEl.querySelector('span');
+      if (labelSpan) labelSpan.textContent = 'bỏ qua';
+    }
+    chatMessageInputEl.disabled = false;
+    sendMsgBtnEl.disabled = false;
+    chatMessageInputEl.focus();
+  }
+    }
+
+    window.REAL_CHAT_ADAPTER = window.REAL_CHAT_ADAPTER || {
+      enabled: true,
+      joinFandomQueue: async (_fandomKey, _callbacks) => null,
+      sendMessage: async (_roomId, _text) => {},
+      sendSkip: async (_roomId) => {}
+    };
+
+    let currentRealRoomId = null;
+    let unsubscribeRealRoom = null;
+
+    function cleanupRealRoomListener() {
+      if (typeof unsubscribeRealRoom === 'function') {
+        unsubscribeRealRoom();
+        unsubscribeRealRoom = null;
+      }
+      currentRealRoomId = null;
+    }
+
+    function startSameFandomSearch(fandomInput) {
+      clearMatchTimers();
+      cleanupRealRoomListener();
+      const savedList = getSelectedFandoms();
+      const rawList = Array.isArray(fandomInput)
+        ? fandomInput
+        : fandomInput
+          ? [fandomInput]
+          : savedList.map((item) => item.key);
+
+      const verifiedList = rawList.map((k) => String(k || '').trim()).filter(Boolean);
+      if (!verifiedList.length) return;
+
+      const displayLabel = verifiedList.join(' · ');
+      activeChatFandom = displayLabel;
+      if (chatFandomLabelEl) {
+        chatFandomLabelEl.textContent = displayLabel;
+        chatFandomLabelEl.title = `Đã chọn: ${verifiedList.join(', ')}`;
+      }
+      setChatState('searching');
+
+      if (window.REAL_CHAT_ADAPTER && window.REAL_CHAT_ADAPTER.enabled && typeof window.REAL_CHAT_ADAPTER.joinFandomQueue === 'function') {
+        window.REAL_CHAT_ADAPTER.joinFandomQueue(verifiedList);
+        return;
+      }
+
+      findMatchByFandom(activeChatFandom);
+    }
+
+    // Khi người lạ bấm skip / rời phòng: giữ nguyên tin nhắn cũ, khóa nhập, chờ bấm "tìm người mới"
+function handleStrangerSkipped() {
+  clearMatchTimers();
+  if (typeof window.__biasSetStrangerTyping === 'function') {
+    window.__biasSetStrangerTyping(false);
+  }
+  setChatState('ended_by_peer');
+}
+    // Khi mình bấm nút "bỏ qua" hoặc "tìm người mới" ở thanh dưới
+skipChatBtnEl.addEventListener('click', async () => {
+  setDropdownOpen(false);
+  chatMessageInputEl.value = '';
+  chatMessageInputEl.style.height = 'auto';
+  const selectedKeys = getSelectedFandoms().map((f) => f.key);
+  if (chatPhase !== 'ended_by_peer' && window.REAL_CHAT_ADAPTER && window.REAL_CHAT_ADAPTER.enabled && typeof window.REAL_CHAT_ADAPTER.sendSkip === 'function') {
+    await window.REAL_CHAT_ADAPTER.sendSkip(window.__biasCurrentRoomId);
+  } else if (chatPhase === 'ended_by_peer' && typeof clearFirebaseSession === 'function') {
+    window.__biasCurrentRoomId = null;
+  }
+  startSameFandomSearch(selectedKeys.length ? selectedKeys : activeChatFandom);
+});
+    // Gửi tin nhắn văn bản
+    function submitCurrentMessage() {
+      if (chatPhase !== 'matched') return;
+      const text = chatMessageInputEl.value.trim();
+      if (!text) return;
+
+      appendMessageBubble('self', text);
+      clearTimeout(stopTypingTimeout);
+      notifyTypingState(false);
+      chatMessageInputEl.value = '';
+      chatMessageInputEl.style.height = 'auto';
+
+      const roomIdToSend = window.__biasCurrentRoomId || currentRealRoomId;
+      if (window.REAL_CHAT_ADAPTER && window.REAL_CHAT_ADAPTER.enabled && roomIdToSend && typeof window.REAL_CHAT_ADAPTER.sendMessage === 'function') {
+        window.REAL_CHAT_ADAPTER.sendMessage(roomIdToSend, text);
+      }
+    }
+
+    chatInputBarEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitCurrentMessage();
+    });
+
+    // Nhấn Enter để gửi (Shift + Enter để xuống dòng)
+    chatMessageInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        submitCurrentMessage();
+      }
+    });
+
+    // Tự giãn chiều cao nhẹ cho textarea
+    chatMessageInputEl.addEventListener('input', () => {
+      chatMessageInputEl.style.height = 'auto';
+      chatMessageInputEl.style.height = `${Math.min(chatMessageInputEl.scrollHeight, 110)}px`;
+
+      const hasText = chatMessageInputEl.value.trim().length > 0;
+      notifyTypingState(hasText);
+
+      clearTimeout(stopTypingTimeout);
+      if (hasText) {
+        stopTypingTimeout = setTimeout(() => {
+          notifyTypingState(false);
+        }, 1200);
+      }
+    });
+
+    // Toggle menu 3 gạch
+    hamburgerBtnEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !headerDropdownEl.classList.contains('is-open');
+      setDropdownOpen(willOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!headerDropdownEl.contains(e.target) && e.target !== hamburgerBtnEl) {
+        setDropdownOpen(false);
+      }
+    });
+
+    // Lựa chọn 1: "Thoát" -> reset phiên và về Trang 1
+    menuExitBtnEl.addEventListener('click', async () => {
+      setDropdownOpen(false);
+      clearMatchTimers();
+      if (window.REAL_CHAT_ADAPTER && window.REAL_CHAT_ADAPTER.enabled && typeof window.REAL_CHAT_ADAPTER.leaveSession === 'function') {
+        await window.REAL_CHAT_ADAPTER.leaveSession(window.__biasCurrentRoomId);
+      }
+      selectedFandoms = [];
+      activeChatFandom = null;
+      try {
+        localStorage.removeItem(STORAGE_KEY_FANDOM);
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+      } catch (err) {
+        // Bỏ qua lỗi lưu trữ nếu có
+      }
+
+      chatScreenEl.classList.remove('is-active');
+      chatScreenEl.classList.add('is-leaving');
+      setTimeout(() => {
+        chatScreenEl.classList.remove('is-visible', 'is-leaving');
+        chatScreenEl.hidden = true;
+        resetStartScreen();
+      }, 300);
+    });
+
+    // Lựa chọn 2: "Đổi fandom" -> chuyển về Trang 2 chọn lại nhóm
+    menuChangeFandomBtnEl.addEventListener('click', () => {
+      setDropdownOpen(false);
+      clearMatchTimers();
+      chatScreenEl.classList.remove('is-active');
+      chatScreenEl.classList.add('is-leaving');
+      setTimeout(() => {
+        chatScreenEl.classList.remove('is-visible', 'is-leaving');
+        chatScreenEl.hidden = true;
+        openFandomScreen();
+      }, 300);
+    });
+
+    // Mở Trang 3 (Màn hình chat)
+    function openChatScreen(fandomKey, matchInfo) {
+      nextScreenDemoEl.classList.remove('is-visible');
+      chatScreenEl.hidden = false;
+      chatScreenEl.classList.remove('is-leaving');
+      chatScreenEl.classList.add('is-visible');
+
+      requestAnimationFrame(() => {
+        chatScreenEl.classList.add('is-active');
+      });
+
+      startSameFandomSearch(fandomKey);
+      if (matchInfo && matchInfo.strictFilter && chatFandomLabelEl) {
+        chatFandomLabelEl.textContent = Array.isArray(matchInfo.fandoms)
+          ? matchInfo.fandoms.join(' · ')
+          : matchInfo.fandom;
+      }
+    }
+    // Khởi tạo lưới 5 nhóm khi tải trang
+    renderFandomGrid();
+
+  </script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getDatabase,
+      ref,
+      set,
+      push,
+      update,
+      remove,
+      onValue,
+      onChildAdded,
+      onDisconnect
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyD9e_VpF6z5PGDnnHSDnDHZpX_xkGBgjmY',
+      authDomain: 'who-is-your-bias.firebaseapp.com',
+      databaseURL: 'https://who-is-your-bias-default-rtdb.asia-southeast1.firebasedatabase.app',
+      projectId: 'who-is-your-bias',
+      appId: '1:53562730623:web:5bf6df1aaff3afdcf374a'
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const myClientId = `u_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const myPresenceRef = ref(db, `presence/${myClientId}`);
+    set(myPresenceRef, {
+      clientId: myClientId,
+      joinedAt: Date.now()
+    }).catch(() => {});
+    onDisconnect(myPresenceRef).remove().catch(() => {});
+
+    onValue(ref(db, 'presence'), (snap) => {
+      const presenceMap = snap.val() || {};
+      const activeCount = Object.keys(presenceMap).length;
+      if (typeof window.__biasSetOnlineCount === 'function') {
+        window.__biasSetOnlineCount(activeCount);
+      }
+    });
+
+    let activeRoomRef = null;
+    let activeQueueRef = null;
+    let stopQueueWatch = null;
+    let stopRoomWatch = null;
+    let stopMessagesWatch = null;
+    let stopTypingWatch = null;
+    let activeTypingRef = null;
+    const seenMessageIds = new Set();
+
+    function hasAtLeastOneCommonGroup(listA = [], listB = []) {
+      const setB = new Set(listB);
+      return listA.some((item) => setB.has(item));
+    }
+
+    function clearFirebaseSession() {
+      if (typeof stopTypingWatch === 'function') { stopTypingWatch(); stopTypingWatch = null; }
+      if (activeTypingRef) {
+        remove(activeTypingRef).catch(() => {});
+        activeTypingRef = null;
+      }
+      if (typeof window.__biasSetStrangerTyping === 'function') {
+        window.__biasSetStrangerTyping(false);
+      }
+      if (typeof stopQueueWatch === 'function') { stopQueueWatch(); stopQueueWatch = null; }
+      if (typeof stopRoomWatch === 'function') { stopRoomWatch(); stopRoomWatch = null; }
+      if (typeof stopMessagesWatch === 'function') { stopMessagesWatch(); stopMessagesWatch = null; }
+      seenMessageIds.clear();
+
+      if (activeQueueRef) {
+        onDisconnect(activeQueueRef).cancel().catch(() => {});
+        remove(activeQueueRef).catch(() => {});
+        activeQueueRef = null;
+      }
+      activeRoomRef = null;
+    }
+
+    async function enterMatchedRoom(roomId, sharedGroups) {
+      if (typeof stopQueueWatch === 'function') { stopQueueWatch(); stopQueueWatch = null; }
+      if (activeQueueRef) {
+        onDisconnect(activeQueueRef).cancel().catch(() => {});
+        await remove(activeQueueRef).catch(() => {});
+        activeQueueRef = null;
+      }
+
+      window.__biasCurrentRoomId = roomId;
+      const roomRef = ref(db, `rooms/${roomId}`);
+      activeRoomRef = roomRef;
+      seenMessageIds.clear();
+
+      const matchedLabel = sharedGroups && sharedGroups.length
+        ? sharedGroups.join(' · ')
+        : (window.__biasSelectedFandoms || []).join(' · ');
+
+      window.__biasSetChatState('matched', {
+        fandom: matchedLabel,
+        sharedGroups
+      });
+
+      const msgFeed = document.getElementById('message-feed');
+      if (msgFeed && sharedGroups && sharedGroups.length) {
+        const pill = msgFeed.querySelector('.system-match-pill');
+        if (pill) {
+          pill.innerHTML = `đã ghép đôi (trùng nhóm: <strong>${sharedGroups.join(', ')}</strong>)`;
+        }
+      }
+
+      const msgsRef = ref(db, `rooms/${roomId}/messages`);
+      stopMessagesWatch = onChildAdded(msgsRef, (snap) => {
+        const msg = snap.val();
+        if (!msg || seenMessageIds.has(snap.key)) return;
+        seenMessageIds.add(snap.key);
+        if (msg.senderId !== myClientId) {
+          window.__biasAppendMessage('stranger', msg.text);
+        }
+      });
+
+      stopRoomWatch = onValue(roomRef, (snap) => {
+        const data = snap.val();
+        if (!data) return;
+        if (data.status === 'skipped' && data.skippedBy && data.skippedBy !== myClientId) {
+      if (typeof stopTypingWatch === 'function') { stopTypingWatch(); stopTypingWatch = null; }
+      if (activeTypingRef) {
+        remove(activeTypingRef).catch(() => {});
+        activeTypingRef = null;
+      }
+      if (typeof stopRoomWatch === 'function') { stopRoomWatch(); stopRoomWatch = null; }
+      if (typeof stopMessagesWatch === 'function') { stopMessagesWatch(); stopMessagesWatch = null; }
+      activeRoomRef = null;
+      window.__biasCurrentRoomId = null;
+      window.__biasOnPeerSkipped();
+    }
+      });
+      const typingAllRef = ref(db, `rooms/${roomId}/typing`);
+      stopTypingWatch = onValue(typingAllRef, (snap) => {
+        const typingMap = snap.val() || {};
+        const peerIsTyping = Object.entries(typingMap).some(
+          ([uid, state]) => uid !== myClientId && Boolean(state)
+        );
+        if (typeof window.__biasSetStrangerTyping === 'function') {
+          window.__biasSetStrangerTyping(peerIsTyping);
+        }
+      });
+    }
+
+    window.REAL_CHAT_ADAPTER = {
+      enabled: true,
+      joinFandomQueue: async (fandomList) => {
+        clearFirebaseSession();
+        window.__biasCurrentRoomId = null;
+
+        const myGroups = Array.isArray(fandomList) ? fandomList : [fandomList].filter(Boolean);
+        window.__biasSelectedFandoms = myGroups;
+        if (!myGroups.length) return;
+
+        const queueRef = ref(db, `waiting_queue/${myClientId}`);
+        activeQueueRef = queueRef;
+        await set(queueRef, {
+          clientId: myClientId,
+          fandoms: myGroups,
+          matchedRoomId: null,
+          sharedGroups: null,
+          createdAt: Date.now()
+        });
+        onDisconnect(queueRef).remove().catch(() => {});
+
+        stopRoomWatch = onValue(queueRef, (snap) => {
+          const me = snap.val();
+          if (me && me.matchedRoomId) {
+            enterMatchedRoom(me.matchedRoomId, me.sharedGroups || myGroups);
+          }
+        });
+
+        const allQueueRef = ref(db, 'waiting_queue');
+        stopQueueWatch = onValue(allQueueRef, async (snap) => {
+          if (window.__biasCurrentRoomId) return;
+          const allWaiting = snap.val() || {};
+          const candidates = Object.values(allWaiting).filter(
+            (peer) =>
+              peer &&
+              peer.clientId &&
+              peer.clientId !== myClientId &&
+              !peer.matchedRoomId &&
+              hasAtLeastOneCommonGroup(myGroups, peer.fandoms || [])
+          );
+
+          if (!candidates.length) return;
+          candidates.sort((a, b) => String(a.clientId).localeCompare(String(b.clientId)));
+          const chosenPeer = candidates[0];
+          if (myClientId.localeCompare(chosenPeer.clientId) > 0) return;
+
+          const shared = myGroups.filter((g) => (chosenPeer.fandoms || []).includes(g));
+          const roomId = `room_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+          await set(ref(db, `rooms/${roomId}`), {
+            status: 'active',
+            users: [myClientId, chosenPeer.clientId],
+            sharedGroups: shared,
+            createdAt: Date.now()
+          });
+
+          await update(ref(db, `waiting_queue/${chosenPeer.clientId}`), {
+            matchedRoomId: roomId,
+            sharedGroups: shared
+          });
+
+          await enterMatchedRoom(roomId, shared);
+        });
+      },
+
+      setTyping: async (roomId, isTyping) => {
+        if (!roomId) return;
+        const myTypingRef = ref(db, `rooms/${roomId}/typing/${myClientId}`);
+        activeTypingRef = myTypingRef;
+        if (isTyping) {
+          await set(myTypingRef, true).catch(() => {});
+          onDisconnect(myTypingRef).remove().catch(() => {});
+        } else {
+          await remove(myTypingRef).catch(() => {});
+        }
+      },
+
+      sendMessage: async (roomId, text) => {
+        if (!roomId || !text) return;
+        const msgsRef = ref(db, `rooms/${roomId}/messages`);
+        const newMsgRef = push(msgsRef);
+        seenMessageIds.add(newMsgRef.key);
+        await set(newMsgRef, {
+          senderId: myClientId,
+          text,
+          sentAt: Date.now()
+        });
+      },
+
+      sendSkip: async (roomId) => {
+        if (roomId) {
+          await update(ref(db, `rooms/${roomId}`), {
+            status: 'skipped',
+            skippedBy: myClientId,
+            skippedAt: Date.now()
+          }).catch(() => {});
+        }
+        clearFirebaseSession();
+        window.__biasCurrentRoomId = null;
+      },
+
+      leaveSession: async (roomId) => {
+        if (roomId) {
+          await update(ref(db, `rooms/${roomId}`), {
+            status: 'skipped',
+            skippedBy: myClientId,
+            skippedAt: Date.now()
+          }).catch(() => {});
+        }
+        clearFirebaseSession();
+        window.__biasCurrentRoomId = null;
+      }
+    };
+
+    window.addEventListener('beforeunload', () => {
+      if (activeQueueRef) {
+        remove(activeQueueRef).catch(() => {});
+      }
+      if (activeTypingRef) {
+        remove(activeTypingRef).catch(() => {});
+      }
+      remove(myPresenceRef).catch(() => {});
+    });
+  </script>
+</body>
+</html>
